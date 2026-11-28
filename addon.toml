@@ -1,0 +1,12 @@
+id = "icons-3d"
+name = "3D Icons"
+kind = "icons"
+version = "1.0.0"
+
+[[icon_sets]]
+folder = "3d"
+name = "3D"
+
+[[icon_sets]]
+folder = "3d-angled"
+name = "3D (angled)"
