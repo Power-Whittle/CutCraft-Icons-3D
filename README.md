@@ -18,3 +18,17 @@ Releases are signed by the PowerWhittle repository's add-on signing workflow, an
 
 - `addon.toml`: the add-on manifest (`kind = "icons"`, one `[[icon_sets]]` entry per set).
 - `3d/` and `3d-angled/`: the icons, laid out like the app's `assets/icons/` folder. A picture replaces the built-in icon at the same path.
+- `scripts/`: the Python scripts that made the icons, with their tests. They are not part of the add-on download.
+
+## Icon scripts
+
+The scripts need Python 3 with Pillow and NumPy, and these settings:
+
+- `VERTEX_PROJECT`: your Google Cloud project, for the scripts that use Vertex AI (`_agy-test/` and `view-cube/`).
+- `PW_REPO`: a PowerWhittle checkout, for the app's original icons.
+
+They read and write working pictures beside themselves in `scripts/`. Those pictures (about 1 GB) are not in this repository, so the tests that compare pictures fail without them. With `wood-3d/`, `wood-3d-straight-clean/`, `_3d-flat-forward/` and `3d-icons/` in place, run this from `scripts/`:
+
+```
+PW_REPO=/path/to/PowerWhittle python3 -m unittest discover -s tests
+```
